@@ -1,0 +1,21 @@
+@model EmployeeDetailsViewModel
+@{ ViewData["Title"] = "Employee Details"; }
+
+<h2>Employee Details</h2>
+<dl class="row">
+    <dt class="col-sm-3">Full Name</dt><dd class="col-sm-9">@Model.FullName</dd>
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Phone</dt><dd class="col-sm-9">@Model.Phone</dd>
+    <dt class="col-sm-3">Age</dt><dd class="col-sm-9">@Model.Age</dd>
+    <dt class="col-sm-3">Salary</dt><dd class="col-sm-9">@Model.Salary.ToString("N2")</dd>
+    <dt class="col-sm-3">Join Date</dt><dd class="col-sm-9">@Model.JoinDate.ToString("dd MMM yyyy")</dd>
+    <dt class="col-sm-3">Gender</dt><dd class="col-sm-9">@Model.Gender</dd>
+    <dt class="col-sm-3">Department</dt><dd class="col-sm-9">@Model.DepartmentName</dd>
+    <dt class="col-sm-3">Address</dt><dd class="col-sm-9">@(Model.Address ?? "-")</dd>
+    <dt class="col-sm-3">Status</dt><dd class="col-sm-9">@(Model.IsActive ? "Active" : "Inactive")</dd>
+    <dt class="col-sm-3">Created</dt><dd class="col-sm-9">@Model.CreatedAt.ToLocalTime().ToString("g")</dd>
+    <dt class="col-sm-3">Updated</dt><dd class="col-sm-9">@(Model.UpdatedAt?.ToLocalTime().ToString("g") ?? "-")</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>
