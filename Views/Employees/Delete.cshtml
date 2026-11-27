@@ -4,7 +4,7 @@
 <h2 class="text-danger">Are you sure?</h2>
 <p>This will permanently delete <strong>@Model.FullName</strong> (@Model.Email).</p>
 
-<form asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
     <button class="btn btn-danger">Yes, delete</button>
     <a asp-action="Index" class="btn btn-secondary">No, cancel</a>
 </form>

@@ -68,8 +68,14 @@
     var start = Math.Max(1, Model.Page - 2);
     var end = Math.Min(Model.TotalPages, Model.Page + 2);
 
-    <nav>
+    <nav aria-label="Employee pagination">
         <ul class="pagination">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index"
+                   asp-route-page="@(Model.Page - 1)"
+                   asp-route-search="@Model.Search"
+                   asp-route-departmentId="@Model.DepartmentId">Previous</a>
+            </li>
             @for (var p = start; p <= end; p++)
             {
                 <li class="page-item @(p == Model.Page ? "active" : "")">
@@ -79,6 +85,12 @@
                        asp-route-departmentId="@Model.DepartmentId">@p</a>
                 </li>
             }
+            <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index"
+                   asp-route-page="@(Model.Page + 1)"
+                   asp-route-search="@Model.Search"
+                   asp-route-departmentId="@Model.DepartmentId">Next</a>
+            </li>
         </ul>
     </nav>
 }

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace EmployeeCrudApps.ViewModels;
 
-public class EmployeeFormViewModel
+public class EmployeeFormViewModel : IValidatableObject
 {
     public int Id { get; set; }
 
@@ -38,9 +38,11 @@ public class EmployeeFormViewModel
     public DateTime? JoinDate { get; set; }
 
     [Required(ErrorMessage = "Please select a gender.")]
+    [EnumDataType(typeof(Gender), ErrorMessage = "Please select a valid gender.")]
     public Gender? Gender { get; set; }
 
     [Required(ErrorMessage = "Please select a department.")]
+    [Range(1, int.MaxValue, ErrorMessage = "Please select a valid department.")]
     [Display(Name = "Department")]
     public int? DepartmentId { get; set; }
 
@@ -51,5 +53,30 @@ public class EmployeeFormViewModel
     public bool IsActive { get; set; } = true;
 
     [ValidateNever]
-    public IEnumerable<SelectListItem> Departments { get; set; } = new List<SelectListItem>();
+    public IEnumerable<SelectListItem> Departments { get; set; } = [];
+
+    public void PopulateDepartments(IEnumerable<DepartmentOptionViewModel> departments) =>
+        Departments = departments.Select(d => new SelectListItem(d.Name, d.Id.ToString())).ToList();
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (JoinDate.HasValue)
+        {
+            var joinDateOnly = JoinDate.Value.Date;
+            var today = DateTime.UtcNow.Date.AddDays(1); // Allow timezone tolerance up to today local time
+
+            if (joinDateOnly > today)
+            {
+                yield return new ValidationResult(
+                    "Join date cannot be in the future.",
+                    [nameof(JoinDate)]);
+            }
+            else if (joinDateOnly < new DateTime(1970, 1, 1))
+            {
+                yield return new ValidationResult(
+                    "Join date cannot be earlier than January 1, 1970.",
+                    [nameof(JoinDate)]);
+            }
+        }
+    }
 }
