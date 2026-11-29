@@ -10,11 +10,22 @@ public class ServiceResult
     public static ServiceResult Success() => new() { IsSuccess = true };
 
     public static ServiceResult NotFound(string message = "The requested record was not found.") =>
-        new() { IsSuccess = false, IsNotFound = true, ErrorMessage = message };
+        new() {
+            IsSuccess = false,
+            IsNotFound = true, 
+            ErrorMessage = message 
+        };
 
     public static ServiceResult ValidationError(string field, string message) =>
-        new() { IsSuccess = false, ErrorField = field, ErrorMessage = message };
+        new() { 
+            IsSuccess = false, 
+            ErrorField = field, 
+            ErrorMessage = message 
+        };
 
     public static ServiceResult Failure(string message) =>
-        new() { IsSuccess = false, ErrorMessage = message };
+        new() { 
+            IsSuccess = false, 
+            ErrorMessage = message 
+        };
 }
